@@ -185,3 +185,20 @@ dialog:has(.place-sheet) .close{top:26px;margin-bottom:-49px}
   .map-page .city-status{top:calc(113px + env(safe-area-inset-top))}
 }
 .place-route .hint{display:block;margin:6px 0 0}
+
+/* Photo-first discovery */
+.feed-page{background:#faf8f3;color:#202421;overflow-x:clip}
+.feed-page .bar,.feed-page .bar nav{background:#faf8f3;color:#202421;border-color:#dedbd2}
+.feed-page .bar a,.feed-page .bar button,.feed-page .feed-tools summary,.feed-page .feed-tools>button{color:#202421}
+.feed-page .bar nav a[aria-current=page]{background:#e2ebe4}
+.feed-page .bar .icon{border-color:#dedbd2}
+.feed-page .data-credit{color:#525956}
+.feed-page .discover{max-width:570px;margin:auto;padding:0 12px}
+.feed-page .immersive-card{height:clamp(280px,64dvh,670px);min-height:0;border-radius:20px;transform:translateX(var(--drag,0)) rotate(var(--tilt,0deg));transform-origin:50% 90%}
+.feed-page .immersive-card::after{background:linear-gradient(180deg,#141c195c,transparent 25%,transparent 55%,#111b17e8)}
+.feed-page .place-intro h1{font-size:clamp(25px,6vw,42px);line-height:1.04}
+.photo-actions{display:grid;grid-template-columns:1fr 1.35fr 1fr;gap:7px;margin:12px 0;align-items:center}
+.photo-actions button{min-height:44px;padding:8px 4px;color:#24322a;background:#fff;border:1px solid #d5ded6}
+.photo-actions .photo-primary{background:#193a2d;color:white;border-color:#193a2d}
+.photo-actions .photo-visited{grid-column:2;min-height:38px;background:transparent;border-color:transparent}
+@media(prefers-reduced-motion:reduce){.feed-page .immersive-card{transform:translateX(var(--drag,0))}}

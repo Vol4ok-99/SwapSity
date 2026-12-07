@@ -32,11 +32,7 @@ function card(p){
     <div class="place-intro">
       <p class="place-kind">${esc(p.kind||cats[p.category])} <span>· ${p.km} км</span></p>
       <h1>${esc(p.name)}</h1>
-      <p class="place-preview">${esc(p.description||p.kind||cats[p.category])}</p>
       ${credit(p)}
-      <div class="swipe-hints" aria-label="Действия с карточкой">
-        ${btn("skip","← Дальше")}${btn("visit","↑ Уже был")}${btn("like","Сохранить →")}
-      </div>
     </div>
     <span class="swipe-feedback" aria-hidden="true"></span>
   </article>`;
@@ -55,7 +51,7 @@ function readFilters(f){
 }
 function feed(places){
   return `<section class="discover">
-    ${places.length?card(places[0]):empty("Подходящих мест нет",(filters.categories.length||filters.budget!=null||filters.origin||filters.radius!==5)?"Попробуйте сбросить фильтры. Возможно, для части мест цена неизвестна.":"Вы уже просмотрели доступные места рядом. Можно отменить последний свайп.")+`<div class="controls">${btn("reset-filters","Сбросить фильтры")}</div>`}
+    ${places.length?card(places[0])+`<div class="photo-actions" aria-label="Действия с местом">${btn("skip","Пропустить")}${btn("details","Подробнее",places[0].id,"photo-primary")}${btn("like","Сохранить")}${btn("visit","Уже был","","photo-visited")}</div>`:empty("Подходящих мест нет",(filters.categories.length||filters.budget!=null||filters.origin||filters.radius!==5)?"Попробуйте сбросить фильтры. Возможно, для части мест цена неизвестна.":"Вы уже просмотрели доступные места рядом. Можно отменить последний свайп.")+`<div class="controls">${btn("reset-filters","Сбросить фильтры")}</div>`}
     <div class="feed-tools">
       <details class="mobile-filters"><summary>Фильтры</summary>
         <form class="stack" data-form="filter">${filterFields(filters)}<button class="positive">Показать места</button>
@@ -208,11 +204,12 @@ function paint(html){
     const dx=e.clientX-start[0],dy=e.clientY-start[1];
     const direction=Math.abs(dx)>Math.abs(dy)?(dx>0?"like":"skip"):(dy<0?"visit":"");
     element.dataset.gesture=Math.hypot(dx,dy)>24?direction:"";
-    element.style.setProperty("--drag",`${Math.max(-22,Math.min(22,dx*.14))}px`);
+    element.style.setProperty("--drag",`${dx}px`);
+    element.style.setProperty("--tilt",`${Math.max(-16, Math.min(16, dx / 10))}deg`);
   };
-  element.onpointercancel=()=>{start=null;element.style.removeProperty("--drag");delete element.dataset.gesture;};
+  element.onpointercancel=()=>{start=null;element.style.removeProperty("--drag");element.style.removeProperty("--tilt");delete element.dataset.gesture;};
   element.onpointerup=e=>{
-    element.style.removeProperty("--drag");delete element.dataset.gesture;
+    element.style.removeProperty("--drag");element.style.removeProperty("--tilt");delete element.dataset.gesture;
     if(!start)return;
     const dx=e.clientX-start[0],dy=e.clientY-start[1];start=null;
     if(Math.abs(dx)>52&&Math.abs(dx)>Math.abs(dy))action(dx>0?"like":"skip");
